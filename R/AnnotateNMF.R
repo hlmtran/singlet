@@ -100,7 +100,6 @@ AnnotateNMF.nmf <- function(object,
 #' @aliases AnnotateNMF
 #'
 #' @import limma
-#' @import SingleCellExperiment
 #'
 #' @export
 #'

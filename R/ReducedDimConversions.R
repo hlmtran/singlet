@@ -41,12 +41,12 @@ nmfToDimReduc = function(nmf_model,assay,reduction.key){
 #'          preserving additional LEM metadata in the misc slot.
 #'
 #' @seealso irlbaToNmf
-#' @import SingleCellExperiment
 #' @import RcppML
 #' @export
 fletchRLEMToNMF = function(sce,
                            LEM_slot = "iterativeLSI",
                            metadata_slot = NULL) {
+  requireNamespace("SingleCellExperiment")
   if (is.null(metadata_slot)) {
     metadata_slot = LEM_slot
   }
