@@ -115,7 +115,7 @@ collapseGSEA = function(gsea, padj.sig = 0.05, pval.threshold = 0.05, ...) {
     stop("padj.sig must be between 0 and 1")
   }
   
-  collapsed = lapply(seq_along(results), function(i) {
+  collapsed = pbapply::pblapply(seq_along(results), function(i) {
     
     res = results[[i]]
     
@@ -126,6 +126,8 @@ collapseGSEA = function(gsea, padj.sig = 0.05, pval.threshold = 0.05, ...) {
     if (nrow(sig) == 0) {
       return(NULL)
     }
+    
+    sig = sig[order(sig$pval), ]
     
     cc = fgsea::collapsePathways(
       fgseaRes = sig,
